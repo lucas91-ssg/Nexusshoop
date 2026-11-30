@@ -44,7 +44,7 @@ function sealFor(seller){var sc=trustScore(seller);var wa=(prods().find(function
  if(sc>=50)return '<span class="nxSeal t">✓ '+ST("trusted")+"</span>";
  return '<span class="nxSeal n">• '+ST("newS")+"</span>";}
 /* ---- Safe-Link Guard: envuelve wa() ---- */
-var SAFE=["wa.me","api.whatsapp.com","chat.whatsapp.com"];
+var SAFE=["wa.me","api.whatsapp.com","chat.whatsapp.com","linkedin.com","github.com","github.io","is-a.dev","google.com","unsplash.com"];
 var _wa=window.wa;
 window.wa=function(num,msg){
  var n=String(num||"").replace(/\D/g,"");
