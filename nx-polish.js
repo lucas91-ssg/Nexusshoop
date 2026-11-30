@@ -1,5 +1,5 @@
-/* nx-polish.js v1 — capa aditiva de NexusShop (no modifica nada existente)
-   1) Fix "Export my data"  2) Footer con CTO/contacto/redes/copyright
+/* nx-polish.js v1.1 — capa aditiva de NexusShop (no modifica nada existente)
+   1) Fix "Export my data"  2) Footer con CTO/contacto/redes/copyright (SIN Twitter)
    3) Barra de categorías sticky arriba  4) Search más compacta
    5) Tipografía uniforme  6) Guiones unificados (—)                      */
 (function(){
@@ -60,7 +60,7 @@ function bindExport(){
  });
 }
 
-/* ---------- 2) FOOTER ---------- */
+/* ---------- 2) FOOTER (SIN Twitter, CON LinkedIn y GitHub) ---------- */
 function buildFooter(){
  if(document.getElementById("nxFooter"))return;
  var f=document.createElement("footer");f.id="nxFooter";
@@ -71,7 +71,7 @@ function buildFooter(){
   '<div class="fg">'+
    '<div><h4>Contact</h4><a href="https://wa.me/542257550650" target="_blank" rel="noopener">💬 WhatsApp support</a><a href="mailto:neuralfocusai@gmail.com">✉️ neuralfocusai@gmail.com</a><button data-nxf="settings">⚙️ Settings & Support</button></div>'+
    '<div><h4>Legal</h4><button data-nxf="privacy">📜 Privacy policy</button><button data-nxf="terms">📄 Terms & legal</button><button data-nxf="about">ℹ️ About us</button></div>'+
-   '<div><h4>Share</h4><a href="https://wa.me/?text='+encodeURIComponent("NexusShop — trusted shops, pay on delivery: "+appUrl())+'" target="_blank" rel="noopener">📤 WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(appUrl())+'" target="_blank" rel="noopener">💼 LinkedIn</a><a href="https://twitter.com/intent/tweet?url='+encodeURIComponent(appUrl())+'&text='+encodeURIComponent("NexusShop — COD bazaar with AI haggling")+'" target="_blank" rel="noopener">🐦 X</a><a href="https://github.com/lucas91-ssg" target="_blank" rel="noopener">🐙 GitHub</a></div>'+
+   '<div><h4>Share</h4><a href="https://wa.me/?text='+encodeURIComponent("NexusShop — trusted shops, pay on delivery: "+appUrl())+'" target="_blank" rel="noopener">📤 WhatsApp</a><a href="https://www.linkedin.com/in/lucas-guzm%C3%A1n1208" target="_blank" rel="noopener">💼 LinkedIn</a><a href="https://github.com/lucas91-ssg" target="_blank" rel="noopener">🐙 GitHub</a></div>'+
   '</div>'+
   '<div class="base"><span>© 2026 NexusShop. All rights reserved.</span><span>CTO & Founder: Lucas Leandro Guzmán 🇦🇷</span><span>Made for Pakistan 🇵🇰 & the world 🌍</span></div>';
  document.body.appendChild(f);
