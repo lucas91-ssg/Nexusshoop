@@ -1,5 +1,5 @@
-/* NexusShop service worker v24 — TODO network-first con fallback offline; nunca más JS/CSS stale */
-const CACHE = "nexusshop-v24";
+/* NexusShop service worker v25 — TODO network-first con fallback offline; nunca más JS/CSS stale */
+const CACHE = "nexusshop-v25";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
