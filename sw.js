@@ -1,5 +1,5 @@
-/* NexusShop service worker v27 — network-first + SWR 3s en redes lentas + offline shell futurista */
-const CACHE = "nexusshop-v27";
+/* NexusShop service worker v28 — network-first + SWR 3s en redes lentas + offline shell futurista */
+const CACHE = "nexusshop-v28";
 const SHELL = ["/", "/index.html", "/nx-uxoverhaul.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
