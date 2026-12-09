@@ -1,7 +1,6 @@
-/* nx-uxfix.js v2 — cierra los 5 puntos de UX reportados (Sundas) + fix nav flotante:
+/* nx-uxfix.js v1 — cierra los 5 puntos de UX reportados (Sundas):
    1) Imágenes faltantes → fallback de marca      2) Categorías duplicadas → una sola barra
-   3) Flotantes que pisan contenido → offsets seguros (NAV excluido: es la barra inferior, no un FAB)
-   4) Búsqueda/filtrado → sugerencias + did-you-mean
+   3) Flotantes que pisan contenido → offsets seguros  4) Búsqueda/filtrado → sugerencias + did-you-mean
    5) Countdown inconsistente → un solo reloj para todos los timers                */
 (function(){
 "use strict";
@@ -9,8 +8,8 @@ if(window.__nxUxFix)return;window.__nxUxFix=true;
 
 var css=document.createElement("style");css.textContent=
 "main{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}"+
-"#nxInstallPill{position:fixed!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;top:auto!important;right:auto!important;z-index:70!important}"+
-"#nxSugg{position:fixed;z-index:95;background:var(--sf,#fff);border:1px solid var(--ln,#d9d0bb);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);max-height:260px;overflow-y:auto;display:none;min-width:220px}"+
+"#nxInstallPill{position:fixed!important;bottom:calc(152px + env(safe-area-inset-bottom))!important;top:auto!important;right:12px!important;z-index:70!important}"+
+"#nxSugg{position:fixed;z-index:95;background:var(--card,#fff);border:1px solid var(--ln,#d9d0bb);border-radius:14px;box-shadow:0 14px 34px rgba(38,34,27,.18);max-height:260px;overflow-y:auto;display:none;min-width:220px}"+
 "#nxSugg.on{display:block}"+
 "#nxSugg button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:none;border-bottom:1px solid var(--ln,#d9d0bb);padding:9px 12px;font-size:12.5px;color:var(--ink,#26221b);cursor:pointer;text-align:start}"+
 "#nxSugg button:last-child{border-bottom:none}"+
@@ -42,17 +41,14 @@ function dedupCats(){var bar=document.getElementById("nxCatBar");
 /* ---------- 3) FLOTANTES SIN PISAR CONTENIDO ---------- */
 function fixFloats(){var all=document.querySelectorAll("body *");
  for(var i=0;i<all.length;i++){var el=all[i];var id=el.id||"";
-  /* FIX v2: la barra inferior <nav> no tiene id en index.html; sin este skip
-     el loop la trataba como FAB y la empujaba 96px hacia arriba (nav flotante). */
-  if(el.tagName==="NAV")continue;
-  if(id==="nav"||id==="nxToast"||id==="nxInstallPill"||id==="nxCatBar"||id==="nxFlash"||id==="nxSugg"||id==="nxDrawer"||id==="nxScrim"||id==="toast")continue;
+  if(id==="nav"||id==="nxToast"||id==="nxInstallPill"||id==="nxCatBar"||id==="nxFlash"||id==="nxSugg")continue;
   var cs=getComputedStyle(el);if(cs.position!=="fixed")continue;
   var r=el.getBoundingClientRect();if(r.height>200||r.height===0)continue;
   var b=parseFloat(cs.bottom);if(isNaN(b))continue;
   if(b<96&&b>=0){el.style.bottom="calc(96px + env(safe-area-inset-bottom))";}}}
 
 /* ---------- 4) BÚSQUEDA ROBUSTA ---------- */
-function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim();}
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();}
 var SYN={phone:["mobile","cellphone","celular"],mobile:["phone"],earbuds:["earphones","headphones","airpods"],headphones:["earbuds","earphones"],shoes:["sneakers","kickers"],sneakers:["shoes"],suit:["lawn","kurta"],lawn:["suit","kurta"],rice:["chawal"],watch:["ghadi","clock"],perfume:["attar","itr"],attar:["perfume"],kettle:["electric kettle"],speaker:["bluetooth speaker"]};
 function matches(q){var nq=norm(q);if(!nq)return[];var ex=[nq];var keys=Object.keys(SYN);
  for(var k=0;k<keys.length;k++){if(nq.indexOf(k)>=0){SYN[k].forEach(function(s){ex.push(s);});}}
